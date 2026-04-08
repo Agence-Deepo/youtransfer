@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTransfer - Envoyez vos fichiers facilement</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <span class="logo-dot"></span>
+        <span class="brand-name">YouTransfer</span>
+    </div>
+    <p class="topbar-note">Glissez les fichiers ici pour commencer ou cliquez sur envoyer • Jusqu'à 10 Go par transfert</p>
+   
+</header>
+
+<main class="layout">
+    <section class="panel main-panel">
+        <div class="hero">
+            <div>
+                <h1>Envoyez vos fichiers facilement</h1>
+                <p>Déposez vos fichiers ici ou cliquez pour sélectionner. Nous générons un lien sécurisé.</p>
+            </div>
+            <div class="hero-meta">
+                <p><strong>Formats :</strong> tous types (hors extensions dangereuses)</p>
+                <p><strong>Max par transfert :</strong> 2 Go</p>
+            </div>
+        </div>
+
+        <div class="actions-row">
+            <button id="uploadBtn" class="btn btn-primary">Envoyer un fichier</button>
+            <button id="selectBtn" class="btn btn-light">Choisir depuis l'appareil</button>
+            <input id="fileInput" type="file" hidden>
+        </div>
+
+        <div id="dropzone" class="dropzone">
+            <p class="drop-title">Déposez le fichier ici ou cliquez pour parcourir</p>
+            <p class="drop-subtitle">Vous pouvez glisser-déposer votre fichier</p>
+        </div>
+    </section>
+
+    <aside class="side">
+        <section class="panel side-panel">
+            <h2>Lien partageable</h2>
+            <div id="linkBlock" class="link-block hidden">
+                <input id="linkOutput" readonly>
+                <button id="copyBtn" class="btn btn-primary small">Copier</button>
+            </div>
+            <p id="linkPlaceholder" class="muted">Le lien apparaîtra ici après un upload réussi.</p>
+            <p id="expireInfo" class="muted"></p>
+        </section>
+    </aside>
+
+    <section class="panel files-panel">
+        <div class="files-head">
+            <h2>Fichiers</h2>
+            <button id="clearBtn" class="btn btn-light small">Réinitialiser</button>
+        </div>
+        <div id="fileCard" class="file-card hidden">
+            <div class="file-row">
+                <div>
+                    <p id="fileName" class="file-name"></p>
+                    <p id="fileMeta" class="file-meta"></p>
+                </div>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <p id="statusText" class="status">En attente d’un fichier...</p>
+        </div>
+    </section>
+</main>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
